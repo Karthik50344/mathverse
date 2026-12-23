@@ -15,7 +15,7 @@ Date: 23 December 2026. **Phase 1 is not complete.**
 ## Not done
 - Screen reader test of formulas (skipped for now: no space to install NVDA). PA-01 is not validated.
 - Full content schemas.
-- Performance baseline.
+- (Done) Performance baseline for the Home page. See PERFORMANCE_BASELINE.md.
 - Testing on a tablet.
 
 ## Waiting for the owner
