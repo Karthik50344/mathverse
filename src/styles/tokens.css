@@ -1,0 +1,66 @@
+/* GENERATED from src/design/tokens.ts. Do not edit. */
+:root {
+  color-scheme: dark;
+  --mv-color-bg: #0B1220;
+  --mv-color-surface: #111A2E;
+  --mv-color-surface-sunken: #080D18;
+  --mv-color-surface-charcoal: #171D2A;
+  --mv-color-border: #2A3650;
+  --mv-color-border-control: #627292;
+  --mv-color-text: #E8ECF4;
+  --mv-color-text-secondary: #AEB9CD;
+  --mv-color-text-muted: #8E9CB5;
+  --mv-color-accent-blue: #6EA8FF;
+  --mv-color-accent-amber: #FFB454;
+  --mv-color-accent-teal: #5FD3B0;
+  --mv-color-accent-violet: #B9A2FF;
+  --mv-color-danger: #FF8A8A;
+  --mv-color-focus: #9CC4FF;
+  --mv-color-on-accent: #0B1220;
+  --mv-color-grid: #2A3650;
+  --mv-color-axis: #7F8DA8;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --mv-color-bg: #F7F8FB;
+  --mv-color-surface: #FFFFFF;
+  --mv-color-surface-sunken: #EEF1F7;
+  --mv-color-surface-charcoal: #E4E8F0;
+  --mv-color-border: #CBD3E1;
+  --mv-color-border-control: #74809A;
+  --mv-color-text: #101828;
+  --mv-color-text-secondary: #38445A;
+  --mv-color-text-muted: #56627A;
+  --mv-color-accent-blue: #1F5FD1;
+  --mv-color-accent-amber: #A85200;
+  --mv-color-accent-teal: #0B7560;
+  --mv-color-accent-violet: #6A44C6;
+  --mv-color-danger: #B42323;
+  --mv-color-focus: #1F5FD1;
+  --mv-color-on-accent: #FFFFFF;
+  --mv-color-grid: #CBD3E1;
+  --mv-color-axis: #5B6780;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --mv-color-bg: #F7F8FB;
+    --mv-color-surface: #FFFFFF;
+    --mv-color-surface-sunken: #EEF1F7;
+    --mv-color-surface-charcoal: #E4E8F0;
+    --mv-color-border: #CBD3E1;
+    --mv-color-border-control: #74809A;
+    --mv-color-text: #101828;
+    --mv-color-text-secondary: #38445A;
+    --mv-color-text-muted: #56627A;
+    --mv-color-accent-blue: #1F5FD1;
+    --mv-color-accent-amber: #A85200;
+    --mv-color-accent-teal: #0B7560;
+    --mv-color-accent-violet: #6A44C6;
+    --mv-color-danger: #B42323;
+    --mv-color-focus: #1F5FD1;
+    --mv-color-on-accent: #FFFFFF;
+    --mv-color-grid: #CBD3E1;
+    --mv-color-axis: #5B6780;
+  }
+}

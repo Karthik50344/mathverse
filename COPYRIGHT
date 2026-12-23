@@ -1,0 +1,66 @@
+MATHVERSE — COPYRIGHT AND OWNERSHIP NOTICE
+
+Copyright © 2026 Karthikeyan. All rights reserved, except where a separate
+licence is expressly stated.
+
+Ownership model: individual / personal ownership.
+The MATHVERSE project is personally owned by Karthikeyan.
+
+This statement applies only to materials for which Karthikeyan has the
+necessary legal rights. It does not automatically cover third-party
+materials, independently licensed dependencies, or contributions owned by
+other people.
+
+---------------------------------------------------------------------------
+WHICH LICENCE COVERS WHAT
+
+  Material                                         Licence / status
+  -----------------------------------------------  ------------------------
+  Original website source code (apps/, tools/,     MIT        (LICENSE)
+    e2e/, packages/math-core, packages/schemas,
+    packages/design-tokens,
+    configuration and build scripts)
+  Original educational content (content/),         CC BY 4.0  (LICENSE-CONTENT)
+    explanations, articles, diagrams,
+    illustrations, animations, visualizations
+  Visualization specifications                     CC BY 4.0  (LICENSE-CONTENT)
+  Original mathematical test vectors               CC BY 4.0  (LICENSE-CONTENT)
+    (packages/test-vectors)
+  Public educational documentation                 CC BY 4.0  (only documents
+                                                   explicitly classified Public)
+  Internal planning and private documentation      All rights reserved; not
+    (docs/ unless classified Public)               covered by CC BY 4.0
+  MATHVERSE name, logo, brand identity,            Reserved (see below)
+    distinctive brand marks
+  Third-party dependencies, libraries, fonts,      Their own licences
+    code, text, images and data                    (see CREDITS.md)
+  Contributions owned by other people              As stated in the contributor
+                                                   agreement (see CONTRIBUTING.md)
+
+Each file or asset also carries its own licence metadata where the format
+allows. Where a file's own notice differs from this map, the file's notice
+and the recorded licence metadata are checked and corrected before release.
+
+---------------------------------------------------------------------------
+BRAND
+
+The following are reserved and are NOT licensed under CC BY 4.0 or MIT:
+  - The MATHVERSE name
+  - The MATHVERSE logo
+  - The official brand identity
+  - Official visual branding and distinctive brand marks
+
+No permission is granted to imply official endorsement, affiliation or
+sponsorship by MATHVERSE.
+
+Trademark availability investigation and registration are deferred and will be
+revisited before any significant public or commercial launch. The name and
+proposed logo may be used during development. No trademark registration is
+claimed, and nothing here implies exclusive trademark protection. Any later
+registration would be handled under applicable Indian law.
+
+---------------------------------------------------------------------------
+This file records operational ownership and licensing decisions. It is not a
+legal opinion or a substitute for jurisdiction-specific legal advice.
+
+Full policy: docs/legal/CONTENT_LICENSING.md
