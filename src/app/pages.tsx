@@ -1,4 +1,4 @@
-import type { Path } from "./routes.ts";
+﻿import type { Path } from "./routes.ts";
 import site from "./config/site.json";
 import credits from "./credits.generated.json";
 import type { Credit } from "../content/collect.ts";
@@ -30,16 +30,18 @@ export const pages: Record<Path, () => React.JSX.Element> = {
   ),
   "/privacy": () => (
     <>
-      <p>This app has no accounts, analytics or advertising, and its code sends no personal data.</p>
+      <p>MATHVERSE has no accounts, analytics or advertising, and its own code sends no personal data.</p>
+      <p>Your theme choice is stored in your own browser.</p>
       <p>
-        Your theme choice is stored in your own browser. A hosting provider has not been chosen yet, so its
-        logging practices are not described here.
+        The site is hosted by Vercel. When you visit, Vercel receives information such as your IP address, an
+        approximate location derived from it, and details of your device or browser. See the{" "}
+        <a href="https://vercel.com/legal/privacy-notice">Vercel Privacy Notice</a>.
       </p>
     </>
   ),
   "/credits": () => (
     <>
-      <p>Copyright © 2026 Karthikeyan.</p>
+      <p>Copyright &copy; 2026 Karthikeyan.</p>
       <p>
         Original MATHVERSE educational content, when published, is licensed under{" "}
         <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">
