@@ -12,9 +12,24 @@ body {
   color: var(--mv-color-text);
   font-family: system-ui, sans-serif;
 }
-a { color: var(--mv-color-accent-blue); text-decoration: underline; }
-:focus-visible { outline: 3px solid var(--mv-color-focus); outline-offset: 2px; }
+a {
+  color: var(--mv-color-accent-blue);
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 3px solid var(--mv-color-focus);
+  outline-offset: 2px;
+}
 
 /* Positioned outside the layout so showing it on focus does not move the page. */
-.skip-link { position: absolute; left: -9999px; top: 0.5rem; z-index: 10; padding: 0.75rem; background: var(--mv-color-surface); }
-.skip-link:focus { left: 0.5rem; }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 10;
+  padding: 0.75rem;
+  background: var(--mv-color-surface);
+}
+.skip-link:focus {
+  left: 0.5rem;
+}

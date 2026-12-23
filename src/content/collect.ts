@@ -1,16 +1,31 @@
 import { contentHash } from "./validate.ts";
 import { itemSchema } from "./schemas.ts";
 
-export interface Credit { title: string; creator: string; source: string; licenseId: string; licenseUrl: string; attribution: string }
+export interface Credit {
+  title: string;
+  creator: string;
+  source: string;
+  licenseId: string;
+  licenseUrl: string;
+  attribution: string;
+}
 
 /** Only published items reach public output. */
 export function collectContent(raw: unknown[]) {
-  const published = raw.map((r) => itemSchema.parse(r)).filter((i) => i.status === "published")
+  const published = raw
+    .map((r) => itemSchema.parse(r))
+    .filter((i) => i.status === "published")
     .sort((a, b) => (a.id < b.id ? -1 : 1));
   const manifest = { items: published.map((i) => ({ id: i.id, hash: contentHash(i) })) };
-  const credits: Credit[] = published.flatMap((i) => i.thirdPartyMaterials.map((m) => ({
-    title: m.title, creator: m.creatorOrRightsHolder, source: m.source,
-    licenseId: m.licenseId, licenseUrl: m.licenseUrl, attribution: m.requiredAttribution,
-  })));
+  const credits: Credit[] = published.flatMap((i) =>
+    i.thirdPartyMaterials.map((m) => ({
+      title: m.title,
+      creator: m.creatorOrRightsHolder,
+      source: m.source,
+      licenseId: m.licenseId,
+      licenseUrl: m.licenseUrl,
+      attribution: m.requiredAttribution,
+    })),
+  );
   return { manifest, credits };
 }

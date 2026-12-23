@@ -4,11 +4,23 @@ import { collectContent } from "../../src/content/collect.ts";
 
 // Synthetic record, used only by this test.
 const draft = {
-  id: "test.draft", status: "draft", title: "Test",
-  license: { origin: "original", copyrightHolder: "Karthikeyan", creators: [{ name: "T", role: "author" }],
-    copyrightNotice: "N", id: "CC-BY-4.0", url: "https://creativecommons.org/licenses/by/4.0/",
-    attribution: "A", ownershipBasis: "owner-authored" },
-  aiAssistance: { used: false }, authors: [], thirdPartyMaterials: [], reviews: [],
+  id: "test.draft",
+  status: "draft",
+  title: "Test",
+  license: {
+    origin: "original",
+    copyrightHolder: "Karthikeyan",
+    creators: [{ name: "T", role: "author" }],
+    copyrightNotice: "N",
+    id: "CC-BY-4.0",
+    url: "https://creativecommons.org/licenses/by/4.0/",
+    attribution: "A",
+    ownershipBasis: "owner-authored",
+  },
+  aiAssistance: { used: false },
+  authors: [],
+  thirdPartyMaterials: [],
+  reviews: [],
   publicationApproval: { status: "not-requested" },
 };
 

@@ -7,7 +7,9 @@ const dir = "content";
 const files = existsSync(dir)
   ? (readdirSync(dir, { recursive: true }) as string[]).filter((f) => f.endsWith(".json")).sort()
   : [];
-const { manifest, credits } = collectContent(files.map((f) => JSON.parse(readFileSync(join(dir, f), "utf8"))));
+const { manifest, credits } = collectContent(
+  files.map((f) => JSON.parse(readFileSync(join(dir, f), "utf8"))),
+);
 writeFileSync("public/content-manifest.json", JSON.stringify(manifest, null, 2) + "\n");
 writeFileSync("src/app/credits.generated.json", JSON.stringify(credits, null, 2) + "\n");
 
@@ -20,8 +22,9 @@ function find(name: string, from: string): string {
 }
 
 const seen = new Map<string, string>();
-const queue: [string, string][] = Object.keys(JSON.parse(readFileSync("package.json", "utf8")).dependencies)
-  .map((n) => [n, resolve(".")]);
+const queue: [string, string][] = Object.keys(
+  JSON.parse(readFileSync("package.json", "utf8")).dependencies,
+).map((n) => [n, resolve(".")]);
 while (queue.length) {
   const [name, from] = queue.pop()!;
   const at = find(name, from);
@@ -30,9 +33,17 @@ while (queue.length) {
   if (seen.has(key)) continue;
   const licenseFile = readdirSync(at).find((f) => /^(licen[cs]e|copying)/i.test(f));
   if (!licenseFile) throw new Error(`${key} has no licence file; review it before shipping`);
-  seen.set(key, `${key} (${pkg.license})\n\n${readFileSync(join(at, licenseFile), "utf8").replace(/\r\n/g, "\n").trim()}\n`);
+  seen.set(
+    key,
+    `${key} (${pkg.license})\n\n${readFileSync(join(at, licenseFile), "utf8").replace(/\r\n/g, "\n").trim()}\n`,
+  );
   for (const n of Object.keys(pkg.dependencies ?? {})) queue.push([n, at]);
 }
-const notices = [...seen.keys()].sort().map((k) => seen.get(k)).join("\n----------\n\n");
+const notices = [...seen.keys()]
+  .sort()
+  .map((k) => seen.get(k))
+  .join("\n----------\n\n");
 writeFileSync("public/third-party-notices.txt", `Third-party software notices\n\n${notices}`);
-console.log(`Manifest items: ${manifest.items.length}, content credits: ${credits.length}, software notices: ${seen.size}`);
+console.log(
+  `Manifest items: ${manifest.items.length}, content credits: ${credits.length}, software notices: ${seen.size}`,
+);

@@ -3,7 +3,17 @@
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
-const ALLOWED = new Set(["MIT", "ISC", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "0BSD", "CC0-1.0", "Unlicense", "MIT OR Apache-2.0"]);
+const ALLOWED = new Set([
+  "MIT",
+  "ISC",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "Apache-2.0",
+  "0BSD",
+  "CC0-1.0",
+  "Unlicense",
+  "MIT OR Apache-2.0",
+]);
 const root = JSON.parse(readFileSync("package.json", "utf8"));
 
 function find(name: string, from: string): string | null {
@@ -38,7 +48,10 @@ const shipped = walk(Object.keys(root.dependencies ?? {}));
 const all = walk(Object.keys({ ...root.dependencies, ...root.devDependencies }));
 let failures = 0;
 for (const [pkg, license] of shipped)
-  if (!ALLOWED.has(license)) { console.error(`BLOCKED (shipped) ${pkg}: ${license}`); failures++; }
+  if (!ALLOWED.has(license)) {
+    console.error(`BLOCKED (shipped) ${pkg}: ${license}`);
+    failures++;
+  }
 for (const [pkg, license] of all)
   if (!shipped.has(pkg) && !ALLOWED.has(license)) console.warn(`REVIEW (build only) ${pkg}: ${license}`);
 console.log(`Packages: ${all.size}, shipped: ${shipped.size}, blocked: ${failures}`);

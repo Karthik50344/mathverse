@@ -15,21 +15,40 @@ export const licenseSchema = z.strictObject({
   id: text,
   url: z.url(),
   attribution: text,
-  ownershipBasis: z.enum(["owner-authored", "owner-edited-ai-assisted", "licensed-in",
-    "permission-granted", "public-domain", "contributor-agreement"]),
+  ownershipBasis: z.enum([
+    "owner-authored",
+    "owner-edited-ai-assisted",
+    "licensed-in",
+    "permission-granted",
+    "public-domain",
+    "contributor-agreement",
+  ]),
 });
 
 export const thirdPartySchema = z.strictObject({
-  title: text, creatorOrRightsHolder: text, source: text, licenseId: text, licenseUrl: z.url(),
-  requiredAttribution: text, permissionEvidence: text.optional(), modifications: text,
-  commercialReuse: triState, redistribution: triState, retrieved: date,
-  compatibility: z.enum(["compatible", "separate"]), approvedBy: text.optional(),
+  title: text,
+  creatorOrRightsHolder: text,
+  source: text,
+  licenseId: text,
+  licenseUrl: z.url(),
+  requiredAttribution: text,
+  permissionEvidence: text.optional(),
+  modifications: text,
+  commercialReuse: triState,
+  redistribution: triState,
+  retrieved: date,
+  compatibility: z.enum(["compatible", "separate"]),
+  approvedBy: text.optional(),
 });
 
 export const reviewSchema = z.strictObject({
   kind: z.enum(["mathematical", "editorial", "animation", "rights"]),
-  reviewer: text, reviewerIsHuman: z.boolean(), date, reviewedRevision: z.int().positive(),
-  reviewedHash: text, outcome: z.enum(["approved", "changes-requested"]),
+  reviewer: text,
+  reviewerIsHuman: z.boolean(),
+  date,
+  reviewedRevision: z.int().positive(),
+  reviewedHash: text,
+  outcome: z.enum(["approved", "changes-requested"]),
 });
 
 export const itemSchema = z.strictObject({
@@ -44,7 +63,9 @@ export const itemSchema = z.strictObject({
   reviews: z.array(reviewSchema),
   publicationApproval: z.strictObject({
     status: z.enum(["not-requested", "pending", "approved", "withdrawn"]),
-    approvedBy: text.optional(), date: date.optional(), approvedHash: text.optional(),
+    approvedBy: text.optional(),
+    date: date.optional(),
+    approvedHash: text.optional(),
   }),
 });
 

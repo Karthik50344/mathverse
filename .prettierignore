@@ -1,0 +1,8 @@
+dist
+docs
+spikes
+*.md
+pnpm-lock.yaml
+src/styles/tokens.css
+src/app/credits.generated.json
+public/content-manifest.json
