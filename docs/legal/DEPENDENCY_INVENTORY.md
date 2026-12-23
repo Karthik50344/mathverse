@@ -1,4 +1,4 @@
-# MATHVERSE — Dependency Licence Inventory
+﻿# MATHVERSE — Dependency Licence Inventory
 
 > **Classification:** Internal policy document. Copyright © 2026 Karthikeyan. All rights reserved. Not licensed under CC BY 4.0 unless a separate licence is expressly stated (see `CONTENT_LICENSING.md` section 11).
 
@@ -71,4 +71,4 @@ Build-only tools (linters, test runners) are inventoried too, because their lice
 | @fontsource-variable/inter | 5.3.2 | OFL-1.1 | Shipped font | Licence file checked |
 | @fontsource-variable/source-serif-4 | 5.3.2 | OFL-1.1 | Shipped font | Licence file names Google Inc.; Adobe credit added to notices |
 
-Build-only packages under MPL-2.0, BlueOak-1.0.0 and CC-BY-4.0 are listed by `pnpm check:licenses`. Owner review: pending.
+Build-only packages under MPL-2.0, BlueOak-1.0.0 and CC-BY-4.0 are listed by `pnpm check:licenses`. Owner approved for build and test use only (23 December 2026).

@@ -950,3 +950,10 @@ Not development blockers. Status, responsible action and milestone for each are 
 | LO-05 Public vs internal documentation | L-14 | Decided, operating | FP-08 |
 | LO-06 Dependency licences | L-15 | Scheduled (Phase 1) | FP-06 |
 | LO-07 Privacy notice and host data practices | SP-05 | Scheduled | FP-11 |
+
+## Phase 1 approvals (owner, 23 December 2026)
+
+- Build and test tools under MPL-2.0, BlueOak-1.0.0 and CC-BY-4.0 are approved for building and testing only, not for shipped code.
+- Unit tests use the Node built-in test runner instead of Vitest.
+- A small in-project router is used while the site has only a few simple pages.
+- Zod 3.25 (imported as zod/v4) is kept for now. Upgrading to Zod 4 is a separate task.
