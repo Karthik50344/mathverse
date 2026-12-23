@@ -63,3 +63,12 @@ Build-only tools (linters, test runners) are inventoried too, because their lice
 | Package | Version | Licence | Source | Shipped / build-only | Obligations | Verdict | Approved by | Reviewed |
 |---|---|---|---|---|---|---|---|---|
 | *(none)* | | | | | | | | |
+
+## Phase 1 records (23 December 2026)
+
+| Package | Version | Licence | Use | Status |
+|---|---|---|---|---|
+| @fontsource-variable/inter | 5.3.2 | OFL-1.1 | Shipped font | Licence file checked |
+| @fontsource-variable/source-serif-4 | 5.3.2 | OFL-1.1 | Shipped font | Licence file names Google Inc.; Adobe credit added to notices |
+
+Build-only packages under MPL-2.0, BlueOak-1.0.0 and CC-BY-4.0 are listed by `pnpm check:licenses`. Owner review: pending.

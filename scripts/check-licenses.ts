@@ -12,6 +12,7 @@ const ALLOWED = new Set([
   "0BSD",
   "CC0-1.0",
   "Unlicense",
+  "OFL-1.1",
   "MIT OR Apache-2.0",
 ]);
 const root = JSON.parse(readFileSync("package.json", "utf8"));

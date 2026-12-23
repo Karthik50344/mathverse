@@ -43,7 +43,10 @@ const notices = [...seen.keys()]
   .sort()
   .map((k) => seen.get(k))
   .join("\n----------\n\n");
-writeFileSync("public/third-party-notices.txt", `Third-party software notices\n\n${notices}`);
+writeFileSync(
+  "public/third-party-notices.txt",
+  `Third-party software notices\n\nSource Serif 4 font: (c) 2014-2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name "Source". Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif).\n\n${notices}`,
+);
 console.log(
   `Manifest items: ${manifest.items.length}, content credits: ${credits.length}, software notices: ${seen.size}`,
 );

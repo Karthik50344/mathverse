@@ -33,3 +33,10 @@ a {
 .skip-link:focus {
   left: 0.5rem;
 }
+
+body {
+  font-family: "Inter Variable", system-ui, sans-serif;
+}
+main {
+  font-family: "Source Serif 4 Variable", Georgia, serif;
+}
