@@ -15,7 +15,7 @@ Reviewed against PHASE_1_SPECIFICATION.md on 25 December 2026. **Phase 1 is not 
 - Code-split routes, component primitives with tests, reduced-motion check.
 
 ## Missing: controls and pipeline
-- JSON Schema generation and test-fixture rules.
+- Test-fixture rules. (JSON Schema generation done.)
 - Proof that a compliant published item can build.
 - (Done) Bundle size check. (Legal file and trademark checks are done.)
 - Automated tests of network and storage use. (Live header check done, run with pnpm check:headers.)

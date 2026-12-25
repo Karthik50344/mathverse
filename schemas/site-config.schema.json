@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "siteName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rightsContact": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "active"
+          ]
+        },
+        "address": {
+          "type": "string"
+        },
+        "confirmedMonitoredBy": {
+          "type": "string"
+        },
+        "confirmedDate": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "address",
+        "confirmedMonitoredBy",
+        "confirmedDate"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "siteName",
+    "rightsContact"
+  ],
+  "additionalProperties": false
+}
