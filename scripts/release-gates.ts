@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 // Reports first-public-release gates. It never marks a human task as done.
 import { readFileSync } from "node:fs";
 

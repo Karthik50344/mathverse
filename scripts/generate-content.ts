@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 // Generates the content manifest, content credits and software notices from real records.
 import { existsSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";

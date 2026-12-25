@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 // Checks that the live site sends the headers configured in vercel.json, including on deep links.
 import { readFileSync } from "node:fs";
 

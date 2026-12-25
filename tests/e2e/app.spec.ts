@@ -1,4 +1,5 @@
-﻿import AxeBuilder from "@axe-core/playwright";
+/* SPDX-License-Identifier: MIT */
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 for (const scheme of ["dark", "light"] as const) {

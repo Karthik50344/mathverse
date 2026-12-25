@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 // Licence policy check (DEPENDENCY_INVENTORY.md). Shipped packages must be on the allow-list.
 // Build-only packages outside it are listed for owner review.
 import { existsSync, readFileSync, realpathSync } from "node:fs";

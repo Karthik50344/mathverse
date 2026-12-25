@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 // Licence, review and site configuration schemas. Entity schemas are in entities.ts.
 import * as z from "zod/v4";
 

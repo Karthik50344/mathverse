@@ -1,4 +1,5 @@
-﻿import type { Path } from "./routes.ts";
+/* SPDX-License-Identifier: MIT */
+import type { Path } from "./routes.ts";
 import site from "./config/site.json";
 import credits from "./credits.generated.json";
 import type { Credit } from "../content/collect.ts";

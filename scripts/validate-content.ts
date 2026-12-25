@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 // Production content gate. Exits with code 1 on any problem.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";

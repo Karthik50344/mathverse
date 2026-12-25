@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 // First-view size budgets (PERFORMANCE_AND_ACCESSIBILITY.md 3.3). Run after the build.
 import { readdirSync, readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";

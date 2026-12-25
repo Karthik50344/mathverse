@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 import { expect, test } from "@playwright/test";
 
 const modes = ["protanopia", "deuteranopia", "tritanopia", "achromatopsia"] as const;

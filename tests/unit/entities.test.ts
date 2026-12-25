@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 // Synthetic records used only by these tests. They are not site content.
 import { test } from "node:test";
 import assert from "node:assert/strict";

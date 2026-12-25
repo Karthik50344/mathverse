@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 // Publishing checks (CONTENT_ARCHITECTURE.md sections 8, 9 and 11).
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";

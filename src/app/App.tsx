@@ -1,4 +1,5 @@
-﻿import { useEffect, useRef, useState, type MouseEvent } from "react";
+/* SPDX-License-Identifier: MIT */
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { matchPath, routes, type Path } from "./routes.ts";
 import { pages } from "./pages.tsx";
 import { applyTheme, readTheme, type Theme } from "./theme.ts";

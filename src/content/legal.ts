@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 /** Flags wording that claims a trademark for MATHVERSE (decision L-11). Denials of a claim are allowed. */
 export function findTrademarkClaims(text: string): string[] {
   const claim =

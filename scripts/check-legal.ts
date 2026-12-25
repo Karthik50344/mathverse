@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 // Legal files must exist; public-facing files must make no trademark claim.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { findTrademarkClaims } from "../src/content/legal.ts";

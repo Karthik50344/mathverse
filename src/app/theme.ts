@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 export type Theme = "system" | "dark" | "light";
 const KEY = "mathverse.theme";
 

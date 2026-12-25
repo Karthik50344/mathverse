@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 // V-28: every document under docs/ needs a classification line.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";

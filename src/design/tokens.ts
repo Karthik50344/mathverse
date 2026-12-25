@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 // Single source of colour tokens (DESIGN_SYSTEM.md 3.2). Run `pnpm tokens` after editing.
 export const palette = {
   bg: ["#0B1220", "#F7F8FB"],

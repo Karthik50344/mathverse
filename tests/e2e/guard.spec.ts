@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 import { expect, test } from "@playwright/test";
 
 test("no outside requests, and only the theme is stored", async ({ page, context, baseURL }) => {

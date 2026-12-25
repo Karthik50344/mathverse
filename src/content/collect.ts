@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 import { contentHash } from "./validate.ts";
 import { entitySchema } from "./entities.ts";
 

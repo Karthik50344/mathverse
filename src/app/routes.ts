@@ -1,4 +1,5 @@
-﻿export const routes = {
+/* SPDX-License-Identifier: MIT */
+export const routes = {
   "/": "Home",
   "/explore": "Explore",
   "/about": "About",

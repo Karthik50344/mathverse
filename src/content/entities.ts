@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 // Entity schemas (CONTENT_ARCHITECTURE.md sections 3 to 6 and 9).
 // Not yet covered: visualization spec internals, completeness profiles (V-08), cross-file references.
 import * as z from "zod/v4";

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 // Synthetic records used only by tests. They are not site content.
 import { contentHash } from "../src/content/validate.ts";
 import { entitySchema } from "../src/content/entities.ts";
