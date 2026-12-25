@@ -17,13 +17,13 @@ Reviewed against PHASE_1_SPECIFICATION.md on 25 December 2026. **Phase 1 is not 
 ## Missing: controls and pipeline
 - JSON Schema generation and test-fixture rules.
 - Proof that a compliant published item can build.
-- Bundle size check. (Legal file and trademark checks are done.)
+- (Done) Bundle size check. (Legal file and trademark checks are done.)
 - Automated tests of network and storage use. (Live header check done, run with pnpm check:headers.)
-- Full dependency inventory and dependency review document.
+- Dependency review document. (Package list: docs/legal/DEPENDENCY_LIST.md, owner review pending.)
 - Visual regression tests, protected branch, tested rollback.
 
 ## Missing: documentation
-- Complete README, SPDX headers, completion note.
+- Completion note. (README and SPDX headers done.)
 
 ## Needs the owner
 - Approve the single-folder layout instead of apps/web and packages.
