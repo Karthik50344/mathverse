@@ -12,7 +12,7 @@ Reviewed against PHASE_1_SPECIFICATION.md on 25 December 2026. **Phase 1 is not 
 
 ## Missing: application
 - (Done) /accessibility page.
-- Tests for existing components, reduced-motion check. (Code splitting and extra parts deferred.)
+- Tests for existing components. (Reduced-motion and width checks done.) (Code splitting and extra parts deferred.)
 
 ## Missing: controls and pipeline
 - (Done) Test-fixture rules and JSON Schema generation.
