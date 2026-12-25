@@ -961,3 +961,7 @@ Not development blockers. Status, responsible action and milestone for each are 
 ## Zod upgrade (25 December 2026)
 
 Zod was upgraded to 4.6.7 because pnpm audit reported GHSA-mrhx-c7xc-m3w5 for older versions.
+
+## Project layout (owner approval, 25 December 2026)
+
+The project stays in a single folder instead of apps/web and packages, because there is only one application.
