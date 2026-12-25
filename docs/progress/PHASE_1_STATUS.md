@@ -2,30 +2,29 @@
 
 **Classification:** Internal. Copyright (c) 2026 Karthikeyan. All rights reserved.
 
-Reviewed against PHASE_1_SPECIFICATION.md on 25 December 2026. **Phase 1 is not complete.**
+Updated 25 December 2026. **Phase 1 is not complete.**
 
-## Working
-- App shell, themes, fonts, lint, type check, build, unit and browser tests.
-- Content schemas and publishing checks. Publishing stays blocked until the missing content rules exist.
-- Licence, document classification and dependency checks; credits and notices.
-- Vercel deployment; Lighthouse and phone checks by the owner.
+## Done
+- App shell, routes (including Accessibility), themes and self-hosted fonts.
+- Unit and browser tests, lint, format and type checks, build.
+- Content schemas, publishing checks, fixture rules and JSON Schema.
+- Legal, trademark, document, licence and size checks.
+- Vercel deployment with checks before deploy, security headers and tested rollback.
+- README, licence headers, dependency list and release gate report.
 
-## Missing: application
-- (Done) /accessibility page.
-- Tests for existing components. (Reduced-motion and width checks done.) (Code splitting and extra parts deferred.)
+## Open: technical
+- Protected main branch.
+- Unit tests for interface components.
+- Dependency review: release dates, maintenance status and size.
+- Test that internal documents never reach public output.
+- Live header check runs by hand, not automatically.
 
-## Missing: controls and pipeline
-- (Done) Test-fixture rules and JSON Schema generation.
-- (Done) A compliant test reference passes the publishing checks.
-- (Done) Bundle size check. (Legal file and trademark checks are done.)
-- Automated tests of network and storage use. (Live header check done, run with pnpm check:headers.)
-- Dependency review document. (Package list: docs/legal/DEPENDENCY_LIST.md, owner review pending.)
-- Protected branch. (Rollback tested. Visual regression deferred.)
+## Open: owner
+- Review the dependency list.
+- Screen reader test and real tablet test.
 
-## Missing: documentation
-- Completion note. (README and SPDX headers done.)
+## Deferred to Phase 2
+- Code-split routes, screenshot comparison tests, extra interface parts.
 
-## Needs the owner
-- Approve the single-folder layout instead of apps/web and packages.
-- Screen reader test (skipped). Tablet test.
-- Before first content release: rights contact, name check, legal review.
+## Before first content release
+- Rights contact, name check, legal review, remaining content rules.
