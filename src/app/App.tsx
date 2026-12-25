@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+﻿import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { matchPath, routes, type Path } from "./routes.ts";
 import { pages } from "./pages.tsx";
 import { applyTheme, readTheme, type Theme } from "./theme.ts";
@@ -92,7 +92,9 @@ export function App() {
         </div>
       </main>
       <footer className="border-t border-line px-4 py-4">
-        <ul className="flex flex-wrap gap-2">{(["/privacy", "/credits"] as const).map(link)}</ul>
+        <ul className="flex flex-wrap gap-2">
+          {(["/privacy", "/accessibility", "/credits"] as const).map(link)}
+        </ul>
         <p>© 2026 Karthikeyan</p>
       </footer>
     </div>

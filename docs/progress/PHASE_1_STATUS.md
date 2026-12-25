@@ -1,4 +1,4 @@
-# Phase 1 status
+﻿# Phase 1 status
 
 **Classification:** Internal. Copyright (c) 2026 Karthikeyan. All rights reserved.
 
@@ -11,7 +11,7 @@ Reviewed against PHASE_1_SPECIFICATION.md on 25 December 2026. **Phase 1 is not 
 - Vercel deployment; Lighthouse and phone checks by the owner.
 
 ## Missing: application
-- /accessibility page.
+- (Done) /accessibility page.
 - Code-split routes, component primitives with tests, reduced-motion check.
 
 ## Missing: controls and pipeline

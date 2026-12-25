@@ -39,6 +39,20 @@ export const pages: Record<Path, () => React.JSX.Element> = {
       </p>
     </>
   ),
+  "/accessibility": () => (
+    <>
+      <p>
+        MATHVERSE aims to be usable by everyone. No formal accessibility audit has been done, so it does not
+        claim to conform to any standard.
+      </p>
+      <p>
+        Automated checks run on the pages in light and dark themes at a narrow screen width. A skip link and
+        focus movement after navigation are also tested.
+      </p>
+      <p>The site has not yet been tested with a screen reader.</p>
+      <Contact />
+    </>
+  ),
   "/credits": () => (
     <>
       <p>Copyright &copy; 2026 Karthikeyan.</p>

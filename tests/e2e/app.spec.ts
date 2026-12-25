@@ -1,8 +1,8 @@
-import AxeBuilder from "@axe-core/playwright";
+﻿import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 for (const scheme of ["dark", "light"] as const) {
-  for (const path of ["/", "/explore", "/about", "/privacy", "/credits", "/missing"]) {
+  for (const path of ["/", "/explore", "/about", "/privacy", "/credits", "/accessibility", "/missing"]) {
     test(`${scheme} ${path}: accessible and fits a narrow screen`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.setViewportSize({ width: 320, height: 800 });

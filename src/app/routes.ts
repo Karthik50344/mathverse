@@ -1,8 +1,9 @@
-export const routes = {
+﻿export const routes = {
   "/": "Home",
   "/explore": "Explore",
   "/about": "About",
   "/privacy": "Privacy",
+  "/accessibility": "Accessibility",
   "/credits": "Credits and Licensing",
 } as const;
 
