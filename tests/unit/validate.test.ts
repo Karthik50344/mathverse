@@ -1,68 +1,24 @@
-// Synthetic records used only by these tests. They are not site content.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { contentHash, validateItem, validateSite } from "../../src/content/validate.ts";
-import type { Item } from "../../src/content/schemas.ts";
+import { validateAll, validateEntity, validateSite } from "../../src/content/validate.ts";
+import { approve, record } from "../helpers.ts";
 
-function base(): Item {
-  return {
-    id: "test.item",
-    status: "draft",
-    title: "Test record",
-    license: {
-      origin: "original",
-      copyrightHolder: "Karthikeyan",
-      creators: [{ name: "Tester", role: "author" }],
-      copyrightNotice: "Test notice",
-      id: "CC-BY-4.0",
-      url: "https://creativecommons.org/licenses/by/4.0/",
-      attribution: "Test attribution",
-      ownershipBasis: "owner-authored",
-    },
-    aiAssistance: { used: false },
-    authors: [{ name: "Tester", role: "author" }],
-    thirdPartyMaterials: [],
-    reviews: [],
-    publicationApproval: { status: "not-requested" },
-  };
-}
+const rules = (raw: unknown) => validateEntity(raw, "t").map((p) => p.rule);
+const all = (...raws: unknown[]) => validateAll(raws.map((raw) => ({ raw, where: "t" }))).map((p) => p.rule);
 
-function approved(item: Item): Item {
-  item.status = "published";
-  const hash = contentHash(item);
-  item.reviews = [
-    {
-      kind: "rights",
-      reviewer: "Tester",
-      reviewerIsHuman: true,
-      date: "2026-01-01",
-      reviewedRevision: 1,
-      reviewedHash: hash,
-      outcome: "approved",
-    },
-  ];
-  item.publicationApproval = { status: "approved", approvedHash: hash };
-  return item;
-}
-
-const rules = (raw: unknown) => validateItem(raw, "t").map((p) => p.rule);
-
-test("a draft and a fully approved item pass", () => {
-  assert.deepEqual(rules(base()), []);
-  assert.deepEqual(rules(approved(base())), []);
+test("a draft and a fully approved record pass the single-file checks", () => {
+  assert.deepEqual(rules(record()), []);
+  assert.deepEqual(rules(approve(record())), []);
 });
-test("missing licence fails V-01", () => {
-  const { license, ...rest } = base();
-  assert.ok(rules(rest).includes("V-01"));
-});
-test("wrong holder fails V-23", () => {
-  const i = base();
-  i.license.copyrightHolder = "Someone";
-  assert.ok(rules(i).includes("V-23"));
+test("missing licence fails V-01 and wrong holder fails V-23", () => {
+  assert.ok(rules({ ...record(), license: undefined }).includes("V-01"));
+  const r = record();
+  r.license.copyrightHolder = "Someone";
+  assert.ok(rules(r).includes("V-23"));
 });
 test("unknown redistribution blocks publication (V-24)", () => {
-  const i = base();
-  i.thirdPartyMaterials = [
+  const r = record();
+  r.provenance.thirdPartyMaterials = [
     {
       title: "T",
       creatorOrRightsHolder: "C",
@@ -77,18 +33,25 @@ test("unknown redistribution blocks publication (V-24)", () => {
       compatibility: "separate",
     },
   ];
-  assert.ok(rules(approved(i)).includes("V-24"));
+  assert.ok(rules(approve(r)).includes("V-24"));
 });
-test("editing after approval fails V-25 and V-27", () => {
-  const i = approved(base());
-  i.title = "Changed";
-  assert.ok(rules(i).includes("V-25"));
-  assert.ok(rules(i).includes("V-27"));
+test("editing after approval invalidates reviews and approval", () => {
+  const r = approve(record());
+  r.to = "concept.c";
+  for (const rule of ["V-17", "V-25", "V-27"]) assert.ok(rules(r).includes(rule), rule);
 });
 test("AI assistance without human contribution fails V-26", () => {
-  const i = base();
-  i.aiAssistance = { used: true, description: "drafting" };
-  assert.ok(rules(approved(i)).includes("V-26"));
+  const r = record();
+  r.provenance.aiAssistance = { used: true, description: "drafting" };
+  assert.ok(rules(approve(r)).includes("V-26"));
+});
+test("links between files: missing targets and duplicate ids", () => {
+  assert.ok(all(record()).includes("V-04"));
+  assert.ok(all(record(), record()).includes("V-02"));
+  assert.ok(all(record("a"), record("b")).includes("V-05"));
+});
+test("publishing is blocked while required checks are missing", () => {
+  assert.ok(all(approve(record())).includes("GATE"));
 });
 test("V-29 contact rules", () => {
   const site = (status: "pending" | "active", address = "") => ({

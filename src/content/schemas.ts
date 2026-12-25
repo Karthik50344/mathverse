@@ -1,5 +1,4 @@
-// Metadata schemas for rules V-23 to V-29 (CONTENT_ARCHITECTURE.md 9 and 11).
-// Full educational entity schemas are not written yet.
+// Licence, review and site configuration schemas. Entity schemas are in entities.ts.
 import * as z from "zod/v4";
 
 const text = z.string().trim().min(1);
@@ -51,24 +50,6 @@ export const reviewSchema = z.strictObject({
   outcome: z.enum(["approved", "changes-requested"]),
 });
 
-export const itemSchema = z.strictObject({
-  id: text,
-  status: z.enum(["draft", "in-review", "published"]),
-  title: text,
-  license: licenseSchema,
-  aiAssistance: z.strictObject({ used: z.boolean(), description: text.optional(), scope: text.optional() }),
-  humanContribution: text.optional(),
-  authors: z.array(person),
-  thirdPartyMaterials: z.array(thirdPartySchema),
-  reviews: z.array(reviewSchema),
-  publicationApproval: z.strictObject({
-    status: z.enum(["not-requested", "pending", "approved", "withdrawn"]),
-    approvedBy: text.optional(),
-    date: date.optional(),
-    approvedHash: text.optional(),
-  }),
-});
-
 export const siteConfigSchema = z.strictObject({
   siteName: text,
   rightsContact: z.strictObject({
@@ -79,5 +60,4 @@ export const siteConfigSchema = z.strictObject({
   }),
 });
 
-export type Item = z.infer<typeof itemSchema>;
 export type SiteConfig = z.infer<typeof siteConfigSchema>;

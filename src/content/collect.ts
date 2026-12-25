@@ -1,5 +1,5 @@
 import { contentHash } from "./validate.ts";
-import { itemSchema } from "./schemas.ts";
+import { entitySchema } from "./entities.ts";
 
 export interface Credit {
   title: string;
@@ -13,12 +13,12 @@ export interface Credit {
 /** Only published items reach public output. */
 export function collectContent(raw: unknown[]) {
   const published = raw
-    .map((r) => itemSchema.parse(r))
+    .map((r) => entitySchema.parse(r))
     .filter((i) => i.status === "published")
     .sort((a, b) => (a.id < b.id ? -1 : 1));
   const manifest = { items: published.map((i) => ({ id: i.id, hash: contentHash(i) })) };
   const credits: Credit[] = published.flatMap((i) =>
-    i.thirdPartyMaterials.map((m) => ({
+    i.provenance.thirdPartyMaterials.map((m) => ({
       title: m.title,
       creator: m.creatorOrRightsHolder,
       source: m.source,
