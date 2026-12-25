@@ -957,3 +957,7 @@ Not development blockers. Status, responsible action and milestone for each are 
 - Unit tests use the Node built-in test runner instead of Vitest.
 - A small in-project router is used while the site has only a few simple pages.
 - Zod 3.25 (imported as zod/v4) is kept for now. Upgrading to Zod 4 is a separate task.
+
+## Zod upgrade (25 December 2026)
+
+Zod was upgraded to 4.6.7 because pnpm audit reported GHSA-mrhx-c7xc-m3w5 for older versions.

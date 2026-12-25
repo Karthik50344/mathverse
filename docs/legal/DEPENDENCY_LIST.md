@@ -176,5 +176,5 @@ Generated from packages installed on Windows. Owner review: pending.
 | word-wrap | 1.2.5 | MIT | build and test |
 | yallist | 3.1.1 | ISC | build and test |
 | yocto-queue | 0.1.0 | MIT | build and test |
-| zod | 3.25.76 | MIT | dependencies |
+| zod | 4.6.7 | MIT | dependencies |
 | zod-validation-error | 4.0.2 | MIT | build and test |
