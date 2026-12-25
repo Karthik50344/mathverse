@@ -17,8 +17,8 @@ Reviewed against PHASE_1_SPECIFICATION.md on 25 December 2026. **Phase 1 is not 
 ## Missing: controls and pipeline
 - JSON Schema generation and test-fixture rules.
 - Proof that a compliant published item can build.
-- Checks for legal files, trademark claims and bundle size.
-- Automated tests of live security headers, network use and storage use.
+- Bundle size check. (Legal file and trademark checks are done.)
+- Automated tests of network and storage use. (Live header check done, run with pnpm check:headers.)
 - Full dependency inventory and dependency review document.
 - Visual regression tests, protected branch, tested rollback.
 
