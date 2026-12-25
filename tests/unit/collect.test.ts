@@ -12,3 +12,9 @@ test("published items are listed with a hash", () => {
   assert.equal(manifest.items[0]?.id, "relationship.pub");
   assert.match(manifest.items[0]!.hash, /^[0-9a-f]{64}$/);
 });
+
+test("AI assistance is disclosed in credits", () => {
+  const item = { ...record("ai"), status: "published" };
+  item.provenance.aiAssistance = { used: true, description: "drafting" };
+  assert.match(collectContent([item]).credits[0]!.attribution, /AI assistance: drafting/);
+});
