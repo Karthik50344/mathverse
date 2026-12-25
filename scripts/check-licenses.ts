@@ -58,3 +58,12 @@ for (const [pkg, license] of all)
   if (!shipped.has(pkg) && !ALLOWED.has(license)) console.warn(`REVIEW (build only) ${pkg}: ${license}`);
 console.log(`Packages: ${all.size}, shipped: ${shipped.size}, blocked: ${failures}`);
 process.exitCode = failures ? 1 : 0;
+
+// Shipped and directly used packages must have a record.
+const record = readFileSync("docs/legal/DEPENDENCY_LIST.md", "utf8");
+const names = [...shipped.keys()].map((key) => key.slice(0, key.lastIndexOf("@")));
+for (const name of new Set([...names, ...Object.keys(root.devDependencies ?? {})]))
+  if (!record.includes(`| ${name} |`)) {
+    console.error(`NO RECORD ${name}`);
+    process.exitCode = 1;
+  }
