@@ -44,7 +44,7 @@ Publishing is blocked until the remaining content rules are implemented.
 
 ## Deployment and rollback
 
-Pushing to main deploys to Vercel. To roll back, open the project on Vercel, choose Deployments, pick an earlier working one and use Instant Rollback. This has not been tested yet.
+Pushing to main deploys to Vercel. To roll back, open the project on Vercel, choose Deployments, pick an earlier working one and use Instant Rollback. Rollback was tested by the owner on 25 December 2026.
 
 ## Licences
 

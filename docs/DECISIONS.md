@@ -965,3 +965,7 @@ Zod was upgraded to 4.6.7 because pnpm audit reported GHSA-mrhx-c7xc-m3w5 for ol
 ## Project layout (owner approval, 25 December 2026)
 
 The project stays in a single folder instead of apps/web and packages, because there is only one application.
+
+## Deferred to Phase 2 (owner, 25 December 2026)
+
+Code-split routes, screenshot comparison tests, and extra interface parts such as dialogs and tooltips.

@@ -83,6 +83,7 @@ const provenance = z.strictObject({
 });
 
 const base = {
+  fixture: z.literal(true).optional(), // synthetic test record, never content
   id: anyId,
   schemaVersion: z.int().positive(),
   lang: text,

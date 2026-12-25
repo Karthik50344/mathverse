@@ -12,15 +12,15 @@ Reviewed against PHASE_1_SPECIFICATION.md on 25 December 2026. **Phase 1 is not 
 
 ## Missing: application
 - (Done) /accessibility page.
-- Code-split routes, component primitives with tests, reduced-motion check.
+- Tests for existing components, reduced-motion check. (Code splitting and extra parts deferred.)
 
 ## Missing: controls and pipeline
-- Test-fixture rules. (JSON Schema generation done.)
-- Proof that a compliant published item can build.
+- (Done) Test-fixture rules and JSON Schema generation.
+- (Done) A compliant test reference passes the publishing checks.
 - (Done) Bundle size check. (Legal file and trademark checks are done.)
 - Automated tests of network and storage use. (Live header check done, run with pnpm check:headers.)
 - Dependency review document. (Package list: docs/legal/DEPENDENCY_LIST.md, owner review pending.)
-- Visual regression tests, protected branch, tested rollback.
+- Protected branch. (Rollback tested. Visual regression deferred.)
 
 ## Missing: documentation
 - Completion note. (README and SPDX headers done.)

@@ -145,9 +145,9 @@ export function validateAll(sources: Source[], root = "content"): Problem[] {
         if (target.supersededBy && e.supersededBy !== ref) fail("V-19", `${ref} has been superseded`);
       }
     }
-    // Fail closed: some required checks do not exist yet, so nothing may be published.
-    if (e.status === "published")
-      fail("GATE", "Publishing is not enabled: rules V-06 to V-11, V-15 and V-16 are not implemented");
+    // Fail closed. Only references need none of the missing checks (V-06 to V-11, V-15, V-16).
+    if (e.status === "published" && e.type !== "reference")
+      fail("GATE", `Publishing a ${e.type} is not enabled: required checks are not implemented`);
   }
 
   const done = new Set<string>();

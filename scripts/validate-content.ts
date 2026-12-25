@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 // Production content gate. Exits with code 1 on any problem.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { isAbsolute, join, relative, resolve } from "node:path";
 import { validateAll, validateSite, type Problem, type Source } from "../src/content/validate.ts";
 
 const dir = process.argv[2] ?? "content";
@@ -11,10 +11,16 @@ const sources: Source[] = [];
 const files = existsSync(dir)
   ? (readdirSync(dir, { recursive: true }) as string[]).filter((f) => f.endsWith(".json")).sort()
   : [];
+// Synthetic fixtures are accepted only when the checked folder is inside tests/.
+const fromTests = relative(resolve("tests"), resolve(dir));
+const inTests = !fromTests.startsWith("..") && !isAbsolute(fromTests);
 for (const file of files) {
   const where = join(dir, file);
   try {
-    sources.push({ raw: JSON.parse(readFileSync(where, "utf8")), where });
+    const raw: unknown = JSON.parse(readFileSync(where, "utf8"));
+    if (!inTests && raw && typeof raw === "object" && "fixture" in raw)
+      problems.push({ rule: "FIXTURE", where, message: "Test fixtures are not allowed outside tests/" });
+    sources.push({ raw, where });
   } catch (e) {
     problems.push({ rule: "V-01", where, message: (e as Error).message });
   }

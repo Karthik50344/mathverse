@@ -4,6 +4,10 @@
     {
       "type": "object",
       "properties": {
+        "fixture": {
+          "type": "boolean",
+          "const": true
+        },
         "id": {
           "type": "string",
           "pattern": "^(domain|subject|concept|definition|axiom|result|proof|derivation|example|application|visualization|relationship|reference)\\.[a-z0-9]+(-[a-z0-9]+)*$"
@@ -487,6 +491,10 @@
     {
       "type": "object",
       "properties": {
+        "fixture": {
+          "type": "boolean",
+          "const": true
+        },
         "id": {
           "type": "string",
           "pattern": "^(domain|subject|concept|definition|axiom|result|proof|derivation|example|application|visualization|relationship|reference)\\.[a-z0-9]+(-[a-z0-9]+)*$"
@@ -962,6 +970,10 @@
     {
       "type": "object",
       "properties": {
+        "fixture": {
+          "type": "boolean",
+          "const": true
+        },
         "id": {
           "type": "string",
           "pattern": "^(domain|subject|concept|definition|axiom|result|proof|derivation|example|application|visualization|relationship|reference)\\.[a-z0-9]+(-[a-z0-9]+)*$"
@@ -2251,6 +2263,10 @@
     {
       "type": "object",
       "properties": {
+        "fixture": {
+          "type": "boolean",
+          "const": true
+        },
         "id": {
           "type": "string",
           "pattern": "^(domain|subject|concept|definition|axiom|result|proof|derivation|example|application|visualization|relationship|reference)\\.[a-z0-9]+(-[a-z0-9]+)*$"
@@ -2837,6 +2853,10 @@
     {
       "type": "object",
       "properties": {
+        "fixture": {
+          "type": "boolean",
+          "const": true
+        },
         "id": {
           "type": "string",
           "pattern": "^(domain|subject|concept|definition|axiom|result|proof|derivation|example|application|visualization|relationship|reference)\\.[a-z0-9]+(-[a-z0-9]+)*$"
@@ -3340,6 +3360,10 @@
     {
       "type": "object",
       "properties": {
+        "fixture": {
+          "type": "boolean",
+          "const": true
+        },
         "id": {
           "type": "string",
           "pattern": "^(domain|subject|concept|definition|axiom|result|proof|derivation|example|application|visualization|relationship|reference)\\.[a-z0-9]+(-[a-z0-9]+)*$"
@@ -4134,6 +4158,10 @@
     {
       "type": "object",
       "properties": {
+        "fixture": {
+          "type": "boolean",
+          "const": true
+        },
         "id": {
           "type": "string",
           "pattern": "^(domain|subject|concept|definition|axiom|result|proof|derivation|example|application|visualization|relationship|reference)\\.[a-z0-9]+(-[a-z0-9]+)*$"
@@ -4773,6 +4801,10 @@
     {
       "type": "object",
       "properties": {
+        "fixture": {
+          "type": "boolean",
+          "const": true
+        },
         "id": {
           "type": "string",
           "pattern": "^(domain|subject|concept|definition|axiom|result|proof|derivation|example|application|visualization|relationship|reference)\\.[a-z0-9]+(-[a-z0-9]+)*$"
@@ -5531,6 +5563,10 @@
     {
       "type": "object",
       "properties": {
+        "fixture": {
+          "type": "boolean",
+          "const": true
+        },
         "id": {
           "type": "string",
           "pattern": "^(domain|subject|concept|definition|axiom|result|proof|derivation|example|application|visualization|relationship|reference)\\.[a-z0-9]+(-[a-z0-9]+)*$"
@@ -6174,6 +6210,10 @@
     {
       "type": "object",
       "properties": {
+        "fixture": {
+          "type": "boolean",
+          "const": true
+        },
         "id": {
           "type": "string",
           "pattern": "^(domain|subject|concept|definition|axiom|result|proof|derivation|example|application|visualization|relationship|reference)\\.[a-z0-9]+(-[a-z0-9]+)*$"
@@ -6710,6 +6750,10 @@
     {
       "type": "object",
       "properties": {
+        "fixture": {
+          "type": "boolean",
+          "const": true
+        },
         "id": {
           "type": "string",
           "pattern": "^(domain|subject|concept|definition|axiom|result|proof|derivation|example|application|visualization|relationship|reference)\\.[a-z0-9]+(-[a-z0-9]+)*$"
@@ -7229,6 +7273,10 @@
     {
       "type": "object",
       "properties": {
+        "fixture": {
+          "type": "boolean",
+          "const": true
+        },
         "id": {
           "type": "string",
           "pattern": "^(domain|subject|concept|definition|axiom|result|proof|derivation|example|application|visualization|relationship|reference)\\.[a-z0-9]+(-[a-z0-9]+)*$"
@@ -7703,6 +7751,10 @@
     {
       "type": "object",
       "properties": {
+        "fixture": {
+          "type": "boolean",
+          "const": true
+        },
         "id": {
           "type": "string",
           "pattern": "^(domain|subject|concept|definition|axiom|result|proof|derivation|example|application|visualization|relationship|reference)\\.[a-z0-9]+(-[a-z0-9]+)*$"
